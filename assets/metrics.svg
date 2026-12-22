@@ -3,30 +3,22 @@
         <style/>
     </defs>
     <style>@keyframes animation-gauge{0%{stroke-dasharray:0 329}}@keyframes animation-rainbow{0%,to{color:#7f00ff;fill:#7f00ff}14%{color:#a933ff;fill:#a933ff}29%{color:#007fff;fill:#007fff}43%{color:#00ff7f;fill:#00ff7f}57%{color:#ff0;fill:#ff0}71%{color:#ff7f00;fill:#ff7f00}86%{color:red;fill:red}}svg{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji;color:#777}h2,h3{margin:8px 0 2px;padding:0;color:#0366d6;font-weight:400}h2 svg,h3 svg{fill:currentColor}h2{font-size:16px}h3,svg{font-size:14px}section&gt;.field{margin-left:5px;margin-right:5px}.field{display:flex;align-items:center;margin-bottom:2px;white-space:nowrap}.field svg{margin:0 8px;fill:#959da5;flex-shrink:0}.row{display:flex;flex-wrap:wrap}.row section{flex:1 1 0}#metrics-end,.fill-width{width:100%}.calendar.field{margin:4px 0 4px 7px}.calendar .day{outline:1px solid rgba(27,31,35,.04);outline-offset:-1px}footer{margin-top:8px;font-size:10px;font-style:italic;color:#666;text-align:right;display:flex;flex-direction:column;justify-content:flex-end;padding:0 4px}svg.calendar{margin-left:13px;margin-top:4px}:root{--color-calendar-graph-day-bg:#ebedf0;--color-calendar-graph-day-border:rgba(27,31,35,0.06);--color-calendar-graph-day-L1-bg:#9be9a8;--color-calendar-graph-day-L2-bg:#40c463;--color-calendar-graph-day-L3-bg:#30a14e;--color-calendar-graph-day-L4-bg:#216e39;--color-calendar-halloween-graph-day-L1-bg:#ffee4a;--color-calendar-halloween-graph-day-L2-bg:#ffc501;--color-calendar-halloween-graph-day-L3-bg:#fe9600;--color-calendar-halloween-graph-day-L4-bg:#03001c;--color-calendar-winter-graph-day-L1-bg:#0a3069;--color-calendar-winter-graph-day-L2-bg:#0969da;--color-calendar-winter-graph-day-L3-bg:#54aeff;--color-calendar-winter-graph-day-L4-bg:#b6e3ff;--color-calendar-graph-day-L4-border:rgba(27,31,35,0.06);--color-calendar-graph-day-L3-border:rgba(27,31,35,0.06);--color-calendar-graph-day-L2-border:rgba(27,31,35,0.06);--color-calendar-graph-day-L1-border:rgba(27,31,35,0.06)}</style>
-    <style>.items-wrapper { box-sizing: border-box; padding: 16px 10px 14px; border-radius: 18px; background: #12141C; color: #F2F4FA; }
-h2, h3 { color: #F2F4FA !important; }
-.field svg { fill: #2CCB9B; }
-footer { color: #AEB6CC !important; }
+    <style>.items-wrapper { box-sizing: border-box; padding: 16px 10px 14px; border-radius: 12px; background: #0A0E14; color: #EEF4F8; }
+h2, h3 { color: #EEF4F8 !important; }
+.field svg { fill: #6FF2B0; }
+footer { color: #9DB0C2 !important; }
 footer { padding: 0 8px; }
 .row:not(.fill-width) { display: none; }
 svg[viewBox^="0,0 480"] { margin: 0 0 100px !important; overflow: visible; }
 g[transform^="scale(4)"] { transform: scale(7.2) translate(15px, -4px); }
-path[fill="#ebedf0"] { fill: #2A2F42; }
-path[fill="#9be9a8"] { fill: #2A3FB8; }
-path[fill="#40c463"] { fill: #3B5BFF; }
-path[fill="#30a14e"] { fill: #7C93FF; }
-path[fill="#216e39"] { fill: #2CCB9B; }
-@keyframes wave { 50% { translate: 0 -0.9px; } }
-g[transform^="scale(4)"] g[transform$=")"] { animation: wave 2.8s ease-in-out infinite; }
-g[transform^="scale(4)"] g:nth-child(7n+1) { animation-delay: -2.4s; }
-g[transform^="scale(4)"] g:nth-child(7n+2) { animation-delay: -2.0s; }
-g[transform^="scale(4)"] g:nth-child(7n+3) { animation-delay: -1.6s; }
-g[transform^="scale(4)"] g:nth-child(7n+4) { animation-delay: -1.2s; }
-g[transform^="scale(4)"] g:nth-child(7n+5) { animation-delay: -0.8s; }
-g[transform^="scale(4)"] g:nth-child(7n+6) { animation-delay: -0.4s; }
-g[transform^="scale(4)"] g:nth-child(7n+7) { animation-delay: 0.0s; }
-g[transform^="scale(4)"] g g { animation: none !important; }
-@media (prefers-reduced-motion: reduce) { g { animation: none !important; } }</style>
+path[fill="#ebedf0"] { fill: #1B2836; stroke: #0A0E14; stroke-width: 0.12px; }
+path[fill="#9be9a8"] { fill: #1C6E94; }
+path[fill="#40c463"] { fill: #2597C6; }
+path[fill="#30a14e"] { fill: #38C6F4; }
+path[fill="#216e39"] { fill: #6FF2B0; }
+@keyframes glow { 50% { opacity: 0.6; } }
+path[fill="#9be9a8"], path[fill="#40c463"], path[fill="#30a14e"], path[fill="#216e39"] { animation: glow 3.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { path { animation: none !important; } }</style>
     <foreignObject x="0" y="0" width="100%" height="100%">
         <div xmlns="http://www.w3.org/1999/xhtml" xmlns:xlink="http://www.w3.org/1999/xlink" class="items-wrapper">
             <section>
@@ -1073,7 +1065,7 @@ g[transform^="scale(4)"] g g { animation: none !important; }
             </section>
             <footer>
                 <span>These metrics do not include all private contributions</span>
-                <span>Last updated 22 Dec 2026, 11:17:46 (timezone Europe/Berlin) with lowlighter/metrics@3.34.0-beta</span>
+                <span>Last updated 22 Dec 2026, 15:41:42 (timezone Europe/Berlin) with lowlighter/metrics@3.34.0-beta</span>
             </footer>
         </div>
         <div xmlns="http://www.w3.org/1999/xhtml" id="metrics-end"></div>
