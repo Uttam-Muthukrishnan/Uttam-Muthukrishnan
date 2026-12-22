@@ -18,6 +18,11 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write # to commit the finished image to this repository
+      # Read only, this repository only: without these the repository list fails.
+      actions: read
+      deployments: read
+      issues: read
+      pull-requests: read
     steps:
       - name: Draw the card
         # If a run fails, the last good image stays in place.
