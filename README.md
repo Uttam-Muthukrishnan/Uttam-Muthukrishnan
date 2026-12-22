@@ -1,15 +1,13 @@
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-phone-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/hero-phone-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" width="100%" alt="Uttam Muthukrishnan, student and entrepreneur in Germany. The word UTTAM is built from colourful geometric tiles that turn, while a ball hops from letter to letter.">
+  <source media="(max-width: 600px)" srcset="assets/hero-phone.svg">
+  <img src="assets/hero.svg" width="100%" alt="Uttam Muthukrishnan, student and entrepreneur in Germany. The word UTTAM is drawn as circuit board wiring, with signals running along the wires into a chip.">
 </picture>
 
 I study, and I turn everyday problems into things people can open and use. Here is what I'm working on.
 
 ## Paydial
 
-<picture><img src="assets/paydial.svg" align="right" width="24%" alt="Animated drawing: blocks fill up one by one until a euro coin grows at the end."></picture>
+<picture><img src="assets/paydial.svg" align="right" width="24%" alt="Animated drawing: two digital signals show the shifts of two jobs, and a chip adds them up into euros."></picture>
 
 An app for people in Germany who are paid by the hour, sometimes in more than one job. It keeps their shifts and works out **what will reach their bank account on payday**, after tax and insurance.
 
@@ -18,7 +16,7 @@ An app for people in Germany who are paid by the hour, sometimes in more than on
 
 ## Grasping without depth
 
-<picture><img src="assets/grasp.svg" align="right" width="24%" alt="Animated drawing: a gripper closes on a ball and lifts it while the dots behind it disappear."></picture>
+<picture><img src="assets/grasp.svg" align="right" width="24%" alt="Animated drawing: a scan line passes, the depth points on an object disappear, and a two-finger grasp still locks on."></picture>
 
 Can a robot still grab an object when its depth camera fails? For a pattern recognition course, Sai Krishna Nadakuduru and I trained neural networks to find grasps, then deleted parts of the depth image. Our most robust model scored **88.0% with full depth and 88.4% with none**. Colour alone reached 87.8%, so depth added very little on this dataset.
 
@@ -26,7 +24,7 @@ Can a robot still grab an object when its depth camera fails? For a pattern reco
 
 ## Punchcard
 
-<picture><img src="assets/punchcard.svg" align="right" width="24%" alt="Animated drawing: holes are punched into a yellow card one after another."></picture>
+<picture><img src="assets/punchcard.svg" align="right" width="24%" alt="Animated drawing: a reader moves across a punched card and lights up its data column by column."></picture>
 
 My open-source shift tracker for students with more than one part-time job. It installs like an app and works offline. Paydial grew out of it.
 
