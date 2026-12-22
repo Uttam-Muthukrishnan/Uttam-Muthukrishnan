@@ -44,7 +44,7 @@ My open-source shift tracker for students with more than one part-time job. It i
 
 <p align="center">
   <picture>
-    <img src="assets/metrics.svg" width="480" alt="Moving isometric calendar of my GitHub contributions over the last six months, above a bar showing the share of each programming language in Paydial and the grasp detection project.">
+    <img src="assets/metrics.svg" width="480" alt="Moving isometric calendar of my GitHub contributions over the last six months.">
   </picture>
 </p>
 

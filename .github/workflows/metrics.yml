@@ -18,11 +18,6 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write # to commit the finished image to this repository
-      # Read only, this repository only: without these the repository list fails.
-      actions: read
-      deployments: read
-      issues: read
-      pull-requests: read
     steps:
       - name: Draw the card
         # If a run fails, the last good image stays in place.
@@ -38,30 +33,17 @@ jobs:
           config_timezone: Europe/Berlin
           config_padding: 0, 24
           base: metadata
-          # Empty on purpose: the default filter asks for repositories owned by the
-          # token, and the built-in token owns none, so no languages were found.
-          repositories_affiliations: ""
 
           plugin_isocalendar: yes
           plugin_isocalendar_duration: half-year
-
-          plugin_languages: yes
-          # Test copy and predecessor of Paydial: the same code would count three times.
-          plugin_languages_skipped: paydial-preview, punchcard
-          # Notebook size is mostly stored output, not code.
-          plugin_languages_ignored: jupyter notebook
-          plugin_languages_limit: 6
-          plugin_languages_details: percentage
-          plugin_languages_colors: javascript:#F7D02C, html:#FF7FB6, css:#7C93FF, python:#2CCB9B, tex:#9AA0B5, plpgsql:#C58BFF
 
           extras_css: |
             .items-wrapper { box-sizing: border-box; padding: 16px 10px 14px; border-radius: 18px; background: #12141C; color: #F2F4FA; }
             h2, h3 { color: #F2F4FA !important; }
             .field svg { fill: #2CCB9B; }
-            .field.language.details small, footer { color: #AEB6CC !important; }
+            footer { color: #AEB6CC !important; }
             footer { padding: 0 8px; }
             .row:not(.fill-width) { display: none; }
-            section:nth-of-type(2) h2 { display: none; }
             svg[viewBox^="0,0 480"] { margin: 0 0 100px !important; overflow: visible; }
             g[transform^="scale(4)"] { transform: scale(7.2) translate(15px, -4px); }
             path[fill="#ebedf0"] { fill: #2A2F42; }
