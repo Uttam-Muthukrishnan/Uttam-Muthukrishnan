@@ -1,0 +1,74 @@
+# Redraws assets/metrics.svg from public GitHub data once a week.
+# Uses the built-in token only: no personal token or secret is needed.
+name: Profile card
+
+on:
+  schedule:
+    - cron: "17 5 * * 1" # Mondays, 05:17 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: profile-card
+
+jobs:
+  card:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # to commit the finished image to this repository
+    steps:
+      - name: Draw the card
+        # If a run fails, the last good image stays in place.
+        continue-on-error: true
+        uses: lowlighter/metrics@65836723097537a54cd8eb90f61839426b4266b6 # v3.34
+        with:
+          token: ${{ github.token }}
+          user: Uttam-Muthukrishnan
+          filename: assets/metrics.svg
+          committer_message: "Update profile card"
+          output_condition: data-changed
+          plugins_errors_fatal: yes
+          config_timezone: Europe/Berlin
+          config_padding: 0, 12
+          base: metadata
+
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: half-year
+
+          plugin_languages: yes
+          # Test copy and predecessor of Paydial: the same code would count three times.
+          plugin_languages_skipped: paydial-preview, punchcard
+          # Notebook size is mostly stored output, not code.
+          plugin_languages_ignored: jupyter notebook
+          plugin_languages_limit: 6
+          plugin_languages_details: percentage
+          plugin_languages_colors: javascript:#F7D02C, html:#FF7FB6, css:#7C93FF, python:#2CCB9B, tex:#9AA0B5, plpgsql:#C58BFF
+
+          extras_css: |
+            .items-wrapper { box-sizing: border-box; padding: 16px 10px 14px; border-radius: 18px; background: #12141C; color: #F2F4FA; }
+            h2, h3 { color: #F2F4FA !important; }
+            .field svg { fill: #2CCB9B; }
+            .field.language.details small, footer { color: #AEB6CC !important; }
+            footer { padding: 0 8px; }
+            .row:not(.fill-width) { display: none; }
+            section:nth-of-type(2) h2 { display: none; }
+            svg[viewBox^="0,0 480"] { margin: 0 0 100px !important; overflow: visible; }
+            g[transform^="scale(4)"] { transform: scale(7.2) translate(15px, -4px); }
+            path[fill="#ebedf0"] { fill: #2A2F42; }
+            path[fill="#9be9a8"] { fill: #2A3FB8; }
+            path[fill="#40c463"] { fill: #3B5BFF; }
+            path[fill="#30a14e"] { fill: #7C93FF; }
+            path[fill="#216e39"] { fill: #2CCB9B; }
+            @keyframes wave { 50% { translate: 0 -0.9px; } }
+            g[transform^="scale(4)"] g[transform$=")"] { animation: wave 2.8s ease-in-out infinite; }
+            g[transform^="scale(4)"] g:nth-child(7n+1) { animation-delay: -2.4s; }
+            g[transform^="scale(4)"] g:nth-child(7n+2) { animation-delay: -2.0s; }
+            g[transform^="scale(4)"] g:nth-child(7n+3) { animation-delay: -1.6s; }
+            g[transform^="scale(4)"] g:nth-child(7n+4) { animation-delay: -1.2s; }
+            g[transform^="scale(4)"] g:nth-child(7n+5) { animation-delay: -0.8s; }
+            g[transform^="scale(4)"] g:nth-child(7n+6) { animation-delay: -0.4s; }
+            g[transform^="scale(4)"] g:nth-child(7n+7) { animation-delay: 0.0s; }
+            g[transform^="scale(4)"] g g { animation: none !important; }
+            @media (prefers-reduced-motion: reduce) { g { animation: none !important; } }
